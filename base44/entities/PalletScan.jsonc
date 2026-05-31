@@ -1,0 +1,46 @@
+{
+  "name": "PalletScan",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "pallet_code": {
+      "type": "string"
+    },
+    "product_code": {
+      "type": "string"
+    },
+    "ean": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "destination_zone": {
+      "type": "string"
+    },
+    "operator_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "confirmed",
+        "exception"
+      ],
+      "default": "pending"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "pallet_code"
+  ]
+}

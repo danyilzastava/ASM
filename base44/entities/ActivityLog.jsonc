@@ -1,0 +1,42 @@
+{
+  "name": "ActivityLog",
+  "type": "object",
+  "properties": {
+    "operator_id": {
+      "type": "string"
+    },
+    "operator_name": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "delivery_ref": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string"
+    },
+    "exception_type": {
+      "type": "string",
+      "enum": [
+        "none",
+        "discrepancy",
+        "damage",
+        "missing",
+        "other"
+      ],
+      "default": "none"
+    }
+  },
+  "required": [
+    "operator_id",
+    "action"
+  ]
+}

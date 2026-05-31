@@ -1,0 +1,66 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "receiving",
+        "putaway",
+        "picking",
+        "transport"
+      ],
+      "description": "Task type"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "completed",
+        "exception"
+      ],
+      "default": "pending"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Operator email"
+    },
+    "delivery_ref": {
+      "type": "string",
+      "description": "Delivery reference number e.g. DKR-26/0000009320"
+    },
+    "supplier": {
+      "type": "string"
+    },
+    "source_location": {
+      "type": "string"
+    },
+    "destination_location": {
+      "type": "string"
+    },
+    "total_qty": {
+      "type": "number"
+    },
+    "scanned_qty": {
+      "type": "number",
+      "default": 0
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "urgent",
+        "low"
+      ],
+      "default": "normal"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type",
+    "status"
+  ]
+}

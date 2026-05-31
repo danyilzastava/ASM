@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 8% 11%;
+    --foreground: 210 10% 90%;
+    --card: 220 7% 14%;
+    --card-foreground: 210 10% 90%;
+    --popover: 220 7% 14%;
+    --popover-foreground: 210 10% 90%;
+    --primary: 210 38% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 6% 18%;
+    --secondary-foreground: 210 10% 75%;
+    --muted: 220 6% 18%;
+    --muted-foreground: 210 8% 52%;
+    --accent: 220 6% 20%;
+    --accent-foreground: 210 10% 90%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 6% 22%;
+    --input: 220 6% 18%;
+    --ring: 210 38% 46%;
+    --radius: 0.25rem;
+
+    /* Custom WMS tokens */
+    --wms-bg: #1A1C1E;
+    --wms-surface: #242628;
+    --wms-elevated: #2E3032;
+    --wms-border: #3A3C3E;
+    --wms-text: #E4E6E8;
+    --wms-text-dim: #8A8C90;
+    --wms-text-faint: #5A5C60;
+    --wms-blue: #4A7FA5;
+    --wms-blue-dim: #3A6280;
+    --wms-green: #4A9B6F;
+    --wms-green-dim: #3A7A56;
+    --wms-amber: #C4883A;
+    --wms-red: #B85050;
+    --wms-mono: 'IBM Plex Mono', monospace;
+    --wms-sans: 'IBM Plex Sans', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--wms-bg);
+    color: var(--wms-text);
+    font-family: var(--wms-sans);
+    @apply antialiased;
+    overscroll-behavior: none;
+  }
+
+  .mono {
+    font-family: var(--wms-mono);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .wms-surface { background-color: var(--wms-surface); }
+  .wms-elevated { background-color: var(--wms-elevated); }
+  .wms-border { border-color: var(--wms-border); }
+  .wms-text { color: var(--wms-text); }
+  .wms-text-dim { color: var(--wms-text-dim); }
+  .wms-text-faint { color: var(--wms-text-faint); }
+  .wms-blue { color: var(--wms-blue); }
+  .wms-green { color: var(--wms-green); }
+  .wms-amber { color: var(--wms-amber); }
+  .wms-red { color: var(--wms-red); }
+  
+  .bg-wms-blue { background-color: var(--wms-blue); }
+  .bg-wms-green { background-color: var(--wms-green); }
+  .bg-wms-amber { background-color: var(--wms-amber); }
+  .bg-wms-red { background-color: var(--wms-red); }
+  .bg-wms-blue-dim { background-color: var(--wms-blue-dim); }
+
+  .touch-target {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .scan-input {
+    background-color: var(--wms-surface);
+    border: 1px solid var(--wms-blue);
+    color: var(--wms-text);
+    font-family: var(--wms-mono);
+    font-size: 15px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    width: 100%;
+    outline: none;
+  }
+
+  .scan-input::placeholder {
+    color: var(--wms-text-faint);
+    font-family: var(--wms-sans);
+    font-size: 13px;
+  }
+
+  .scan-input:focus {
+    border-color: var(--wms-blue);
+    background-color: var(--wms-elevated);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--wms-border); border-radius: 2px; }
